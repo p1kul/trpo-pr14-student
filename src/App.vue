@@ -4,38 +4,12 @@ import FilterPanel from './components/FilterPanel.vue'
 import ItemList from './components/ItemList.vue'
 import filters from './data/filters.json'
 import states from './data/ui_states.json'
-import originalItems from './data/items.json'
-import migrationItems from './data/migration/items.json'
-import { filterItems, normalizeItems, newItem } from './items.js'
+import { useItems } from './composables/useItems.js'
+import { newItem } from './items.js'
 
-const items = ref([])
-const filter = ref('all')
-const query = ref('')
-const loading = ref(true)
-const error = ref('')
-const mode = ref('success')
-const source = ref('items')
-const visibleItems = computed(() => filterItems(items.value, filter.value, query.value))
-const count = computed(() => visibleItems.value.length)
-
-function load(value) {
-  mode.value = value
-  loading.value = value === 'loading'
-  error.value = value === 'error' ? states.find(state => state.state === 'error').message : ''
-  const rows = source.value === 'tasks' ? originalItems : migrationItems
-  items.value = value === 'success' ? normalizeItems(rows) : []
-  filter.value = 'all'
-  query.value = ''
-}
-function changeSource(value) {
-  source.value = value
-  load('success')
-}
-function remove(id) { items.value = items.value.filter(item => item.id !== id) }
-function changeStatus(id, status) {
-  const item = items.value.find(item => item.id === id)
-  if (item) item.status = status
-}
+const { items, filter, query, loading, error, mode, source, visibleItems, count, load: loadItems, changeSource: selectSource, remove, changeStatus } = useItems()
+function load(value) { loadItems(value); formError.value = '' }
+function changeSource(value) { selectSource(value); formError.value = '' }
 const title = ref('')
 const status = ref('new')
 const priority = ref(1)
