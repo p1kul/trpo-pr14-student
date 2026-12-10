@@ -1,52 +1,65 @@
-<script>
+<script setup>
+import { ref, computed, onMounted } from 'vue'
 import FilterPanel from './components/FilterPanel.vue'
 import ItemList from './components/ItemList.vue'
-import originalItems from './data/items.json'
 import filters from './data/filters.json'
 import states from './data/ui_states.json'
+import originalItems from './data/items.json'
+import migrationItems from './data/migration/items.json'
 import { filterItems, normalizeItems, newItem } from './items.js'
 
-export default {
-  components: { FilterPanel, ItemList },
-  data() {
-    return { items: [], filters, states, filter: 'all', query: '', loading: true, error: '',
-      mode: 'success', title: '', status: 'new', priority: 1, formError: '' }
-  },
-  computed: {
-    visibleItems() { return filterItems(this.items, this.filter, this.query) },
-    count() { return this.visibleItems.length },
-    itemFilters() { return this.filters.filter(entry => entry.id !== 'all') }
-  },
-  methods: {
-    load(mode) {
-      this.mode = mode
-      this.loading = mode === 'loading'
-      this.error = mode === 'error' ? this.states.find(state => state.state === 'error').message : ''
-      this.items = mode === 'success' ? normalizeItems(originalItems) : []
-      this.filter = 'all'
-      this.query = ''
-      this.formError = ''
-    },
-    add() {
-      const item = newItem(this.items, this.title, this.status, this.priority)
-      if (!item) { this.formError = 'Введите название'; return }
-      this.items.push(item)
-      this.title = ''
-      this.formError = ''
-    },
-    remove(id) { this.items = this.items.filter(item => item.id !== id) },
-    changeStatus(id, status) {
-      const item = this.items.find(item => item.id === id)
-      if (item) item.status = status
-    }
-  },
-  mounted() { this.load('success') }
+const items = ref([])
+const filter = ref('all')
+const query = ref('')
+const loading = ref(true)
+const error = ref('')
+const mode = ref('success')
+const source = ref('items')
+const visibleItems = computed(() => filterItems(items.value, filter.value, query.value))
+const count = computed(() => visibleItems.value.length)
+
+function load(value) {
+  mode.value = value
+  loading.value = value === 'loading'
+  error.value = value === 'error' ? states.find(state => state.state === 'error').message : ''
+  const rows = source.value === 'tasks' ? originalItems : migrationItems
+  items.value = value === 'success' ? normalizeItems(rows) : []
+  filter.value = 'all'
+  query.value = ''
 }
+function changeSource(value) {
+  source.value = value
+  load('success')
+}
+function remove(id) { items.value = items.value.filter(item => item.id !== id) }
+function changeStatus(id, status) {
+  const item = items.value.find(item => item.id === id)
+  if (item) item.status = status
+}
+const title = ref('')
+const status = ref('new')
+const priority = ref(1)
+const formError = ref('')
+const itemFilters = computed(() => filters.filter(entry => entry.id !== 'all'))
+function add() {
+  const item = newItem(items.value, title.value, status.value, priority.value)
+  if (!item) { formError.value = 'Введите название'; return }
+  items.value.push(item)
+  title.value = ''
+  formError.value = ''
+}
+onMounted(() => load('success'))
 </script>
 <template>
-  <header><h1>Каталог задач — практическая №12</h1></header>
+  <header><h1>Каталог задач — практическая №13</h1></header>
   <main>
     <div class="panel controls">
+      <label>Набор данных
+        <select :value="source" @change="changeSource($event.target.value)">
+          <option value="tasks">Задачи №12</option>
+          <option value="items">Элементы №13</option>
+        </select>
+      </label>
       <label>Проверка состояния
         <select :value="mode" @change="load($event.target.value)">
           <option v-for="state in states" :key="state.state" :value="state.state">{{ state.state }}</option>
