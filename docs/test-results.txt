@@ -2,51 +2,75 @@ TAP version 13
 # Subtest: Исходные 12 задач
 ok 1 - Исходные 12 задач
   ---
-  duration_ms: 2.771483
+  duration_ms: 2.622614
   type: 'test'
   ...
 # Subtest: Фильтры преподавателя
 ok 2 - Фильтры преподавателя
   ---
-  duration_ms: 0.903345
+  duration_ms: 0.416103
   type: 'test'
   ...
 # Subtest: Поиск без учёта регистра и пробелов
 ok 3 - Поиск без учёта регистра и пробелов
   ---
-  duration_ms: 0.333678
+  duration_ms: 0.106628
   type: 'test'
   ...
 # Subtest: Пустой результат
 ok 4 - Пустой результат
   ---
-  duration_ms: 0.170985
+  duration_ms: 0.088046
   type: 'test'
   ...
 # Subtest: Пустое название отклоняется
 ok 5 - Пустое название отклоняется
   ---
-  duration_ms: 0.388569
+  duration_ms: 0.257523
   type: 'test'
   ...
 # Subtest: Создание записи
 ok 6 - Создание записи
   ---
-  duration_ms: 0.94436
+  duration_ms: 1.018889
   type: 'test'
   ...
 # Subtest: Состояния из dataset
 ok 7 - Состояния из dataset
   ---
-  duration_ms: 0.553191
+  duration_ms: 0.50976
   type: 'test'
   ...
-1..7
-# tests 7
+# Subtest: Данные №13: 5 активных, 5 неактивных
+ok 8 - Данные №13: 5 активных, 5 неактивных
+  ---
+  duration_ms: 1.285303
+  type: 'test'
+  ...
+# Subtest: empty_list
+ok 9 - empty_list
+  ---
+  duration_ms: 1.649313
+  type: 'test'
+  ...
+# Subtest: missing_optional
+ok 10 - missing_optional
+  ---
+  duration_ms: 0.349514
+  type: 'test'
+  ...
+# Subtest: Пустой ввод после миграции
+ok 11 - Пустой ввод после миграции
+  ---
+  duration_ms: 0.218577
+  type: 'test'
+  ...
+1..11
+# tests 11
 # suites 0
-# pass 7
+# pass 11
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 118.97363
+# duration_ms 117.233122
