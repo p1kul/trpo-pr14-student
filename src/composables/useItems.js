@@ -1,8 +1,9 @@
 import { ref, computed } from 'vue'
 import originalItems from '../data/items.json'
 import migrationItems from '../data/migration/items.json'
+import brokenItems from '../data/quality/broken_items.json'
 import states from '../data/ui_states.json'
-import { filterItems, normalizeItems } from '../items.js'
+import { filterItems, normalizeItems, updateStatus } from '../items.js'
 
 export function useItems() {
   const items = ref([])
@@ -19,7 +20,9 @@ export function useItems() {
     mode.value = value
     loading.value = value === 'loading'
     error.value = value === 'error' ? states.find(state => state.state === 'error').message : ''
-    const rows = source.value === 'tasks' ? originalItems : migrationItems
+    let rows = migrationItems
+    if (source.value === 'tasks') rows = originalItems
+    if (source.value === 'broken') rows = brokenItems
     items.value = value === 'success' ? normalizeItems(rows) : []
     filter.value = 'all'
     query.value = ''
@@ -30,8 +33,7 @@ export function useItems() {
   }
   function remove(id) { items.value = items.value.filter(item => item.id !== id) }
   function changeStatus(id, status) {
-    const item = items.value.find(item => item.id === id)
-    if (item) item.status = status
+    items.value = updateStatus(items.value, id, status)
   }
   return { items, filter, query, loading, error, mode, source, visibleItems, count, load, changeSource, remove, changeStatus }
 }

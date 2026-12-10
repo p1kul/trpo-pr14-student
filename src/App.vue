@@ -25,13 +25,14 @@ function add() {
 onMounted(() => load('success'))
 </script>
 <template>
-  <header><h1>Каталог задач — практическая №13</h1></header>
+  <header><h1>Каталог задач — практическая №14</h1></header>
   <main>
     <div class="panel controls">
       <label>Набор данных
         <select :value="source" @change="changeSource($event.target.value)">
           <option value="tasks">Задачи №12</option>
           <option value="items">Элементы №13</option>
+          <option value="broken">Ошибочные данные №14</option>
         </select>
       </label>
       <label>Проверка состояния
