@@ -1,10 +1,7 @@
-<script>
+<script setup>
 import ItemCard from './ItemCard.vue'
-export default {
-  components: { ItemCard },
-  props: { items: Array, filters: Array },
-  emits: ['remove', 'change-status']
-}
+defineProps({ items: Array, filters: Array })
+defineEmits(['remove', 'change-status'])
 </script>
 <template>
   <div class="grid">

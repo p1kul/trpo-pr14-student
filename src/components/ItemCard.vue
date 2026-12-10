@@ -1,8 +1,6 @@
-<script>
-export default {
-  props: { item: Object, filters: Array },
-  emits: ['remove', 'change-status']
-}
+<script setup>
+defineProps({ item: Object, filters: Array })
+defineEmits(['remove', 'change-status'])
 </script>
 <template>
   <article class="card">

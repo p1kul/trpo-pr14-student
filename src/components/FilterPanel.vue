@@ -1,8 +1,6 @@
-<script>
-export default {
-  props: { filters: Array, filter: String, query: String },
-  emits: ['change-filter', 'change-query']
-}
+<script setup>
+defineProps({ filters: Array, filter: String, query: String })
+defineEmits(['change-filter', 'change-query'])
 </script>
 <template>
   <div class="panel controls">
