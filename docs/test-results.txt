@@ -2,75 +2,99 @@ TAP version 13
 # Subtest: Исходные 12 задач
 ok 1 - Исходные 12 задач
   ---
-  duration_ms: 2.622614
+  duration_ms: 2.036166
   type: 'test'
   ...
 # Subtest: Фильтры преподавателя
 ok 2 - Фильтры преподавателя
   ---
-  duration_ms: 0.416103
+  duration_ms: 0.466407
   type: 'test'
   ...
 # Subtest: Поиск без учёта регистра и пробелов
 ok 3 - Поиск без учёта регистра и пробелов
   ---
-  duration_ms: 0.106628
+  duration_ms: 0.109222
   type: 'test'
   ...
 # Subtest: Пустой результат
 ok 4 - Пустой результат
   ---
-  duration_ms: 0.088046
+  duration_ms: 0.08801
   type: 'test'
   ...
 # Subtest: Пустое название отклоняется
 ok 5 - Пустое название отклоняется
   ---
-  duration_ms: 0.257523
+  duration_ms: 0.401831
   type: 'test'
   ...
 # Subtest: Создание записи
 ok 6 - Создание записи
   ---
-  duration_ms: 1.018889
+  duration_ms: 0.833093
   type: 'test'
   ...
 # Subtest: Состояния из dataset
 ok 7 - Состояния из dataset
   ---
-  duration_ms: 0.50976
+  duration_ms: 0.373593
   type: 'test'
   ...
 # Subtest: Данные №13: 5 активных, 5 неактивных
 ok 8 - Данные №13: 5 активных, 5 неактивных
   ---
-  duration_ms: 1.285303
+  duration_ms: 1.204214
   type: 'test'
   ...
 # Subtest: empty_list
 ok 9 - empty_list
   ---
-  duration_ms: 1.649313
+  duration_ms: 1.145468
   type: 'test'
   ...
 # Subtest: missing_optional
 ok 10 - missing_optional
   ---
-  duration_ms: 0.349514
+  duration_ms: 0.114598
   type: 'test'
   ...
 # Subtest: Пустой ввод после миграции
 ok 11 - Пустой ввод после миграции
   ---
-  duration_ms: 0.218577
+  duration_ms: 0.160304
   type: 'test'
   ...
-1..11
-# tests 11
+# Subtest: B01: Повторная фильтрация прямо в шаблоне
+ok 12 - B01: Повторная фильтрация прямо в шаблоне
+  ---
+  duration_ms: 1.205214
+  type: 'test'
+  ...
+# Subtest: B02: Мутация prop в дочернем компоненте
+ok 13 - B02: Мутация prop в дочернем компоненте
+  ---
+  duration_ms: 0.490389
+  type: 'test'
+  ...
+# Subtest: B03: v-for key равен индексу
+ok 14 - B03: v-for key равен индексу
+  ---
+  duration_ms: 0.452578
+  type: 'test'
+  ...
+# Subtest: B04: Ошибка при отсутствующем поле
+ok 15 - B04: Ошибка при отсутствующем поле
+  ---
+  duration_ms: 0.683189
+  type: 'test'
+  ...
+1..15
+# tests 15
 # suites 0
-# pass 11
+# pass 15
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 117.233122
+# duration_ms 94.674655
